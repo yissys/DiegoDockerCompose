@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  dice-app:
+    build: .
+    container_name: dice-app
+    ports:
+      - "5010:5000"
+    env_file:
+      - .env
+    environment:
+      - DICE_SIDES=${DICE_SIDES:-6} 

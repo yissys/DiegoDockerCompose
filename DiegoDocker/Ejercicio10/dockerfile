@@ -1,0 +1,18 @@
+# 1. Usar una imagen base de Java (JDK para compilación)
+# Usamos eclipse-temurin, que es la recomendada en el ejercicio 9.
+FROM eclipse-temurin:17-jdk
+
+# 2. Establecer el directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# 3. Copiar el archivo Suma.java dentro del contenedor
+# Esto copia el archivo Suma.java del directorio local al directorio /app del contenedor.
+COPY Suma.java .
+
+# 4. Compilarlo (javac Suma.java)
+# Este comando se ejecuta en la fase de construcción de la imagen.
+RUN javac Suma.java
+
+# 5. Definir el comando de ejecución por defecto (java Suma)
+# ENTRYPOINT define el programa que se ejecutará al iniciar el contenedor.
+ENTRYPOINT ["java", "Suma"]
